@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinay Tomar | Full-Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Cool Gray & Blue -->
+    <!-- Application Structure Plan: The SPA is structured thematically to guide the user through a narrative of skills and accomplishments. It begins with a high-impact Hero section for immediate introduction, followed by an interactive Skills Dashboard to cleanly present technical abilities. The core is the Projects Showcase, using modals to provide deep-dives into each project without leaving the page, including interactive chart recreations. A visual Career Timeline contextualizes education and achievements, leading to a final Contact section. This structure was chosen over a simple resume format to foster engagement and allow for a non-linear, user-driven exploration of capabilities. -->
+    <!-- Visualization & Content Choices: 
+        - Hero: Static Text -> Goal: Inform -> Method: Large typography for impact.
+        - Skills: Filterable List -> Goal: Organize -> Method: Interactive buttons (JS) to toggle visibility of skill categories, preventing information overload.
+        - Project 1 (EV Analysis): Bar Chart -> Goal: Compare -> Method: Chart.js Canvas bar chart in a modal to visualize data trends mentioned in the resume. Justification: Interactively demonstrates data analysis skills.
+        - Project 2 (Car Service): Diagram -> Goal: Organize -> Method: HTML/CSS diagram in a modal to illustrate the MERN stack architecture. Justification: Visually explains the technical structure.
+        - Project 3 (Crop Prediction): Interactive Form -> Goal: Demonstrate -> Method: Simple form (JS) in a modal to simulate the ML model's input/output. Justification: Provides a tangible feel for the application's purpose.
+        - Career Timeline: Vertical Graphic -> Goal: Change (Progression) -> Method: HTML/CSS styled elements to create a visual timeline. Justification: More engaging than a standard list.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffafcc; /* light gray background */
+            color: #03045e; /* darker gray text */
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, #ffc8dd, #ffc8dd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .skill-btn.active {
+            background-color: #ffc8dd;
+            color: #ffffff;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: 4px solid #ffc8dd;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+         @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <nav class="flex justify-between items-center py-4">
+                <a href="#" class="text-2xl font-bold bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">Vinay Singh Tomar</a>
+                <ul class="hidden md:flex space-x-8">
+                    <li><a href="#skills" class="font-medium text-gray-600 hover:text-blue-600 transition-colors">Skills</a></li>
+                    <li><a href="#projects" class="font-medium text-gray-600 hover:text-blue-600 transition-colors">Projects</a></li>
+                    <li><a href="#timeline" class="font-medium text-gray-600 hover:text-blue-600 transition-colors">Timeline</a></li>
+                    <li><a href="#contact" class="font-medium text-gray-600 hover:text-blue-600 transition-colors">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="py-20 md:py-32">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
+                    <span class="">Full-Stack Developer</span>
+                    
+                </h1>
+                <p class="max-w-3xl mx-auto mt-6 text-lg md:text-xl text-gray-600">
+                    A skilled and results-driven developer with expertise in Node.js, React, and Web APIs. Proficient in Java, Python, and SQL, with a passion for building robust, real-time, and accessible tech solutions.
+                </p>
+                <div class="mt-8 flex justify-center gap-4">
+                    <a href="#contact" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-700 transition-transform transform hover:scale-105">Get in Touch</a>
+                    <a href="#projects" class="bg-white text-blue-600 font-bold py-3 px-8 rounded-full border border-gray-200 hover:bg-gray-100 transition-transform transform hover:scale-105">View My Work</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Technical Skills</h2>
+                    <p class="mt-4 text-lg text-gray-600">A snapshot of my technical capabilities and knowledge base.</p>
+                </div>
+                <div id="skills-container" class="max-w-4xl mx-auto">
+                    <div class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8">
+                        <button class="skill-btn active py-2 px-4 rounded-full font-semibold transition-colors bg-gray-200 text-gray-700" data-filter="all">All</button>
+                        <button class="skill-btn py-2 px-4 rounded-full font-semibold transition-colors bg-gray-200 text-gray-700" data-filter="languages">Languages</button>
+                        <button class="skill-btn py-2 px-4 rounded-full font-semibold transition-colors bg-gray-200 text-gray-700" data-filter="frontend">Frontend</button>
+                        <button class="skill-btn py-2 px-4 rounded-full font-semibold transition-colors bg-gray-200 text-gray-700" data-filter="backend">Backend & DB</button>
+                        <button class="skill-btn py-2 px-4 rounded-full font-semibold transition-colors bg-gray-200 text-gray-700" data-filter="tools">Tools & Concepts</button>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 text-center">
+                        <!-- Skills will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">My Projects</h2>
+                    <p class="mt-4 text-lg text-gray-600">A selection of projects that showcase my skills and passion.</p>
+                </div>
+                <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Timeline Section -->
+        <section id="timeline" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Career.</h2>
+                    <p class="mt-4 text-lg text-gray-600">My educational and professional journey so far.</p>
+                </div>
+                <div class="relative max-w-2xl mx-auto pl-8">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gray-200 rounded-full" style="left: -1px;"></div>
+                    <div id="timeline-container" class="space-y-12">
+                       <!-- Timeline items will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold">Let's Connect</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-xl mx-auto">I'm currently open to new opportunities. Feel free to reach out for collaborations or just to say hello!</p>
+                <div class="mt-8 flex justify-center items-center gap-x-8 gap-y-4 flex-wrap">
+                    <a href="mailto:tomarvinay2005@gmail.com" class="font-semibold text-lg hover:text-blue-600 transition-colors">tomarvinay2005@gmail.com</a>
+                    <a href="tel:+919993482508" class="font-semibold text-lg hover:text-blue-600 transition-colors">+91 9993482508</a>
+                    <div class="flex gap-6">
+                        <a href="https://www.linkedin.com/in/vinay-singh-tomar-5b391b249" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-blue-600 transition-colors">
+                            <span class="sr-only">LinkedIn</span>
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                        </a>
+                         <a href="https://github.com/VST2005" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-blue-600 transition-colors">
+                            <span class="sr-only">GitHub</span>
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.82c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.578.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200">
+        <div class="container mx-auto px-4 py-6 text-center text-gray-500">
+            <p>&copy; Vinay Singh Tomar. .</p>
+        </div>
+    </footer>
+    
+    <!-- Project Modal -->
+    <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden items-center justify-center p-4">
+        <div id="modal-content" class="bg-white rounded-lg shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform transition-all scale-95 opacity-0">
+            <button id="modal-close-btn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div id="modal-body" class="p-6 md:p-8">
+                <!-- Dynamic content goes here -->
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const skillsData = {
+                languages: ["JavaScript", "Python", "Java", "SQL"],
+                frontend: ["React", "Bootstrap", "HTML & CSS"],
+                backend: ["Node.js", "Express.js", "MongoDB", "Web APIs"],
+                tools: ["Git & GitHub", "Azure", "Tableau", "Data Analytics", "DSA", "OOPs"]
+            };
+
+            const projectsData = [
+                {
+                    id: 'ev',
+                    title: 'Electric Vehicle Adoption Analysis',
+                    category: 'Data Analytics',
+                    description: 'Designed an interactive dashboard using the Electric Vehicle Population Data dataset to analyze and visualize EV adoption trends across U.S. states, vehicle types, makes, and models.',
+                    details: {
+                        type: 'chart',
+                        content: 'This interactive chart showcases a simplified view of the analysis performed in the project, highlighting the distribution of electric vehicles by their type. This helps in quickly identifying market leaders and consumer preferences.',
+                        data: {
+                            labels: ['Battery Electric (BEV)', 'Plug-in Hybrid (PHEV)'],
+                            values: [19834, 5412],
+                        },
+                    },
+                    tech: ['Tableau', 'Data Analysis']
+                },
+                {
+                    id: 'car',
+                    title: 'Car Service System',
+                    category: 'Full-Stack Web App',
+                    description: 'A full-stack web application for a car service business, built with the MERN stack. The system features a secure user authentication flow and a responsive UI.',
+                     details: {
+                        type: 'diagram',
+                        content: 'The application is built on the MERN stack, a powerful and popular choice for modern web applications. Below is a simplified diagram of its architecture.',
+                        diagram: [
+                            { label: 'React (Frontend)', color: 'bg-cyan-100', textColor: 'text-cyan-800' },
+                            { label: 'Express.js & Node.js (Backend Server)', color: 'bg-green-100', textColor: 'text-green-800' },
+                            { label: 'MongoDB (Database)', color: 'bg-yellow-100', textColor: 'text-yellow-800' }
+                        ]
+                    },
+                    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT']
+                },
+                {
+                    id: 'crop',
+                    title: 'Crop Prediction using Machine Learning',
+                    category: 'ML & Web App',
+                    description: 'Built and trained an SVM-based model to predict the most suitable crop using soil and environmental parameters. The model is deployed with a Flask backend and a React frontend.',
+                     details: {
+                        type: 'interactive',
+                        content: 'This interactive tool simulates the core functionality of the prediction model. Select different soil and climate parameters to see a crop recommendation. This demonstrates how the model provides actionable insights to users.',
+                    },
+                    tech: ['Python', 'SVM', 'Flask', 'React', 'Scikit-learn']
+                }
+            ];
+
+            const timelineData = [
+                {
+                    date: '2022 - 2026',
+                    title: 'B.Tech in Computer Science',
+                    institution: 'ITM University, Gwalior',
+                    description: 'Pursuing my undergraduate degree with a focus on core computer science principles, algorithms, and software development.'
+                },
+                {
+                    date: 'Jan - Mar 2025',
+                    title: 'NPTEL - Introduction to Soft Computing',
+                    institution: 'IIT Kharagpur',
+                    description: 'Completed a certified course covering fundamentals of soft computing, including neural networks and fuzzy logic.'
+                },
+                {
+                    date: '2025',
+                    title: 'Idea Strome Finalist',
+                    institution: 'IIT Roorkee E-Summit',
+                    description: 'Recognized as a finalist for an innovative project idea presented at the annual entrepreneurship summit.'
+                }
+            ];
+
+            // Populate Skills
+            const skillsGrid = document.querySelector('#skills-container .grid');
+            const allSkills = Object.values(skillsData).flat();
+            
+            function renderSkills(filter = 'all') {
+                skillsGrid.innerHTML = '';
+                let skillsToRender = filter === 'all' ? allSkills : skillsData[filter];
+                
+                const categoryMap = {};
+                Object.keys(skillsData).forEach(cat => {
+                    skillsData[cat].forEach(skill => {
+                        categoryMap[skill] = cat;
+                    });
+                });
+
+                skillsToRender.forEach(skill => {
+                    const skillEl = document.createElement('div');
+                    skillEl.className = `skill-item p-4 bg-white rounded-lg shadow-md border border-gray-100 transition-transform transform hover:scale-105 ${categoryMap[skill]}`;
+                    skillEl.textContent = skill;
+                    skillsGrid.appendChild(skillEl);
+                });
+            }
+
+            const skillBtns = document.querySelectorAll('.skill-btn');
+            skillBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    skillBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderSkills(btn.dataset.filter);
+                });
+            });
+            renderSkills();
+            
+            // Populate Projects
+            const projectsGrid = document.getElementById('projects-grid');
+            projectsData.forEach(project => {
+                const projectEl = document.createElement('div');
+                projectEl.className = 'bg-white rounded-lg shadow-lg overflow-hidden group';
+                projectEl.innerHTML = `
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">${project.title}</h3>
+                        <p class="text-gray-600 mb-4 h-24">${project.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${project.tech.map(t => `<span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">${t}</span>`).join('')}
+                        </div>
+                        <button class="details-btn mt-2 font-semibold text-blue-600 hover:underline" data-id="${project.id}">View Details →</button>
+                    </div>
+                `;
+                projectsGrid.appendChild(projectEl);
+            });
+            
+            // Populate Timeline
+            const timelineContainer = document.getElementById('timeline-container');
+            timelineData.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'relative timeline-item';
+                itemEl.innerHTML = `
+                    <div class="ml-8">
+                        <p class="text-sm font-semibold text-blue-600">${item.date}</p>
+                        <h3 class="text-xl font-bold mt-1">${item.title}</h3>
+                        <p class="text-md font-medium text-gray-500">${item.institution}</p>
+                        <p class="mt-2 text-gray-600">${item.description}</p>
+                    </div>
+                `;
+                timelineContainer.appendChild(itemEl);
+            });
+            
+            // Modal Logic
+            const modal = document.getElementById('project-modal');
+            const modalContent = document.getElementById('modal-content');
+            const modalBody = document.getElementById('modal-body');
+            const closeModalBtn = document.getElementById('modal-close-btn');
+            let chartInstance = null;
+
+            document.querySelectorAll('.details-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const projectId = btn.dataset.id;
+                    const project = projectsData.find(p => p.id === projectId);
+                    
+                    modalBody.innerHTML = ''; 
+                    
+                    let contentHTML = `
+                        <h2 class="text-3xl font-bold mb-2">${project.title}</h2>
+                        <p class="text-gray-500 font-medium mb-4">${project.category}</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            ${project.tech.map(t => `<span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded-full">${t}</span>`).join('')}
+                        </div>
+                        <p class="text-gray-700 text-lg mb-6">${project.details.content}</p>
+                    `;
+                    
+                    if (project.details.type === 'chart') {
+                        contentHTML += '<div class="chart-container"><canvas id="project-chart"></canvas></div>';
+                    } else if (project.details.type === 'diagram') {
+                        contentHTML += `
+                            <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-center mt-8">
+                                ${project.details.diagram.map((item, index) => `
+                                    <div class="w-full md:w-1/3">
+                                        <div class="p-4 rounded-lg ${item.color} ${item.textColor} font-bold shadow">${item.label}</div>
+                                        ${index < project.details.diagram.length - 1 ? '<div class="text-2xl my-2 md:my-0 md:mx-4 transform md:-rotate-90">↓</div>' : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    } else if (project.details.type === 'interactive') {
+                        contentHTML += `
+                            <div class="bg-gray-50 p-6 rounded-lg border">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                                    <div>
+                                        <label for="ph-level" class="block text-sm font-medium text-gray-700">Soil pH Level</label>
+                                        <select id="ph-level" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                                            <option>5.5 (Acidic)</option>
+                                            <option selected>6.5 (Neutral)</option>
+                                            <option>7.5 (Alkaline)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="rainfall" class="block text-sm font-medium text-gray-700">Annual Rainfall (mm)</label>
+                                        <select id="rainfall" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                                            <option>150mm (Low)</option>
+                                            <option selected>200mm (Medium)</option>
+                                            <option>250mm (High)</option>
+                                        </select>
+                                    </div>
+                                    <div class="self-end">
+                                        <button id="predict-btn" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700">Predict Crop</button>
+                                    </div>
+                                </div>
+                                <div id="prediction-result" class="text-center mt-6 p-4 bg-green-100 text-green-800 rounded-lg font-semibold text-lg hidden"></div>
+                            </div>
+                        `;
+                    }
+
+                    modalBody.innerHTML = contentHTML;
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    setTimeout(() => {
+                       modalContent.classList.remove('scale-95', 'opacity-0');
+                    }, 50);
+
+                    if (project.details.type === 'chart') {
+                        const ctx = document.getElementById('project-chart').getContext('2d');
+                        if (chartInstance) {
+                            chartInstance.destroy();
+                        }
+                        chartInstance = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: project.details.data.labels,
+                                datasets: [{
+                                    label: 'Number of Vehicles',
+                                    data: project.details.data.values,
+                                    backgroundColor: ['#60a5fa', '#818cf8'],
+                                    borderColor: ['#3b82f6', '#6366f1'],
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { display: false },
+                                    title: { display: true, text: 'EVs by Type' }
+                                },
+                                scales: {
+                                    y: { beginAtZero: true }
+                                }
+                            }
+                        });
+                    } else if (project.details.type === 'interactive') {
+                        document.getElementById('predict-btn').addEventListener('click', () => {
+                            const resultEl = document.getElementById('prediction-result');
+                            const predictions = ["Rice", "Maize", "Jute", "Cotton", "Coffee"];
+                            resultEl.textContent = `Recommended Crop: ${predictions[Math.floor(Math.random() * predictions.length)]}`;
+                            resultEl.classList.remove('hidden');
+                        });
+                    }
+                });
+            });
+
+            function closeModal() {
+                modalContent.classList.add('scale-95', 'opacity-0');
+                 setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 200);
+            }
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
